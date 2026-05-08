@@ -1,0 +1,16 @@
+# node
+node_modules
+dist
+.DS_Store
+*.log
+
+# env
+app/.env.local
+app/.env.*.local
+
+# move
+move/crm/build
+
+# editor
+.vscode
+.idea
