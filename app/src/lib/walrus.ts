@@ -153,13 +153,14 @@ export async function walrusGetStatus(
 }
 
 /** Build a Sui transaction that extends a Walrus blob's storage by N epochs. */
-export function walrusBuildExtendTx(args: {
+export async function walrusBuildExtendTx(args: {
   suiClient: SuiClient;
   blobObjectId: string;
   epochs: number;
-}): Transaction {
+}): Promise<Transaction> {
   const client = getWalrusClient(args.suiClient);
-  return client.extendBlobTransaction({
+  // SDK 1.x returns a Promise here — must await before handing to dapp-kit.
+  return await client.extendBlobTransaction({
     blobObjectId: args.blobObjectId,
     epochs: args.epochs,
   });

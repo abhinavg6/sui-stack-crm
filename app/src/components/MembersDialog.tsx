@@ -52,7 +52,7 @@ export default function MembersDialog({
     }
     try {
       setWorking(true);
-      const tx = walrusBuildExtendTx({
+      const tx = await walrusBuildExtendTx({
         suiClient,
         blobObjectId: summary.dataBlobObjectId,
         epochs: extendEpochs,
