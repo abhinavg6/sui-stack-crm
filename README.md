@@ -21,7 +21,7 @@ In its current form the prototype lets you:
 - **Commit, not autosave.** A "Commit & Encrypt" flow visibly walks through Seal → Walrus → Sui, so the trust model is legible rather than hidden behind a save indicator.
 - **Versions = transactions.** A Versions drawer enumerates past commits with on-chain links — replacing invisible revision history with verifiable on-chain provenance.
 - **Two cell archetypes.** Text cells and File cells get distinct visual grammar. File cells encrypt each upload as its own Seal blob on Walrus; downloads decrypt on click with the stack steps shown.
-- **Members as principals.** The members panel uses Sphere/Vaquita's "principals" vocabulary — adding a principal is a single Sui transaction that immediately grants Seal decryption rights.
+- **Members as principals.** Members aren't users in some operator's database — they're wallet addresses on a per-table ACL. Adding a principal is a single Sui transaction that immediately grants Seal decryption rights.
 - **Address as a first-class column type.** Auto-resolves SuiNS, with a popover that surfaces a few light enrichment signals (last activity, txn count, owned objects).
 - **Trust badge in the title bar.** Always-visible E2E · Seal · Walrus · Sui chip explains the trust model in two sentences on hover.
 
@@ -218,6 +218,3 @@ sui move build
 sui move test       # (if you add tests under sources/tests/)
 ```
 
-## Related context
-
-This prototype is a public-Sui showcase of the encryption + ACL pattern that inspires Sui Spheres / Vaquita. It's deliberately built directly on public Sui Testnet (no Sphere node), but the principal vocabulary, role-based-access pattern, and explicit "controlled visibility" framing all map cleanly onto a Sphere when one is available.

@@ -129,7 +129,7 @@ const contactsDemo = (): Row[] => [
     telegram: "",
     stage: "Dormant",
     owner: "Sam",
-    notes: "Open question about cross-Sphere bridging.",
+    notes: "Open question about cross-chain bridging.",
   }),
   row({
     name: "Kemi Adesanya",
